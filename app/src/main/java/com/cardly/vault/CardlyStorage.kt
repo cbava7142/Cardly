@@ -21,6 +21,8 @@ data class CardItem(
     val color: String,
     val imagePath: String = "",
     val showOverlay: Boolean = true,
+    val glassSheen: Boolean = true,
+    val networkOverride: String = "Auto",
     val fields: Map<String, String> = emptyMap(),
 )
 
@@ -49,6 +51,8 @@ class CardlyStorage(context: Context) {
                 color = item.getString("color"),
                 imagePath = item.optString("imagePath"),
                 showOverlay = item.optBoolean("showOverlay", true),
+                glassSheen = item.optBoolean("glassSheen", true),
+                networkOverride = item.optString("networkOverride", "Auto"),
                 fields = fields,
             )
         }
@@ -68,6 +72,8 @@ class CardlyStorage(context: Context) {
                     .put("color", card.color)
                     .put("imagePath", card.imagePath)
                     .put("showOverlay", card.showOverlay)
+                    .put("glassSheen", card.glassSheen)
+                    .put("networkOverride", card.networkOverride)
                     .put("fields", fields),
             )
         }

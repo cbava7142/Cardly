@@ -7,6 +7,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="Cardly"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:enableOnBackInvokedCallback="true"
         android:theme="@style/Theme.Cardly"
         android:supportsRtl="true">
         <activity
